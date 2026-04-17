@@ -14,14 +14,21 @@
         <div class="curved" id="curved"></div>
 
         <div class="form-wrapper sign-in">
-            <form action="/login">
+            <form action="/login" method="post">
+                @csrf
+                @if (session('error'))
+                    <div>
+                        <p>{{ session('error') }}</p>
+                    </div>
+                    
+                @endif
                 <h2>Sign In</h2>
                 <div class="input-box">
-                    <input type="text" required>
-                    <label>Usuario</label>
+                    <input type="email" name="email" required>
+                    <label>Email</label>
                 </div>
                 <div class="input-box">
-                    <input type="password" required>
+                    <input type="password" name="password" required>
                     <label>Contraseña</label>
                 </div>
                 <div class="forgot-pass">
@@ -41,18 +48,27 @@
         </div>
 
         <div class="form-wrapper sign-up">
-            <form action="">
+            <form action="/register" method="post">
+                @csrf
                 <h2>Registrate</h2>
                 <div class="input-box">
-                    <input type="text" required>
+                    <input type="text" name="username" required>
                     <label>Usuario</label>
                 </div>
                 <div class="input-box">
-                    <input type="email" required>
+                    <input type="text" name="name" required>
+                    <label>Nombre</label>
+                </div>
+                <div class="input-box">
+                    <input type="text" name="last_name" required>
+                    <label>Apellido</label>
+                </div>
+                <div class="input-box">
+                    <input type="email" name="email" required>
                     <label>Email</label>
                 </div>
                 <div class="input-box">
-                    <input type="password" required>
+                    <input type="password" name="password" required>
                     <label>Contraseña</label>
                 </div>
                 <button type="submit">Registrar</button>
