@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <link rel="stylesheet" type="text/css" href="../css/style.css">
+    <link rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
 </head>
 <body>
@@ -16,6 +16,11 @@
         <div class="form-wrapper sign-in">
             <form action="/login" method="post">
                 @csrf
+                @if (session('success'))
+                    <div>
+                        <p>{{ session('success') }}</p>
+                    </div>
+                @endif
                 @if (session('error'))
                     <div>
                         <p>{{ session('error') }}</p>
@@ -32,16 +37,16 @@
                     <label>Contraseña</label>
                 </div>
                 <div class="forgot-pass">
-                    <a href="#">¿Olvidaste tu contraseña?</a>
+                    <a href="{{ route('password.request') }}">¿Olvidaste tu contraseña?</a>
                 </div>
                 <button type="submit">Iniciar Sesión</button>
                 <div class="sign-link">
-                    <p>No tienes cuenta? <a href="#" onclick="activarSignUp()">Registrate</a></p>
+                    <p>No tienes cuenta? <a href="#" onclick="activarSignUp()">Regístrate</a></p>
                 </div>
                 <div class="social-platform">
-                    <p>O incia sesion con</p>
+                    <p>O inicia sesión con</p>
                     <div class="social-icons">
-                        <a href="#"><i class="fa-brands fa-google"></i></a>
+                        <a href="/auth/google/redirect"><i class="fa-brands fa-google"></i></a>
                     </div>
                 </div>
             </form>
@@ -50,7 +55,7 @@
         <div class="form-wrapper sign-up">
             <form action="/register" method="post">
                 @csrf
-                <h2>Registrate</h2>
+                <h2>Regístrate</h2>
                 <div class="input-box">
                     <input type="text" name="username" required>
                     <label>Usuario</label>
@@ -73,7 +78,7 @@
                 </div>
                 <button type="submit">Registrar</button>
                 <div class="sign-link">
-                    <p>Ya tienes cuenta? <a href="#" onclick="activarSignIn()">Inicia Sesion</a></p>
+                    <p>Ya tienes cuenta? <a href="#" onclick="activarSignIn()">Inicia sesión</a></p>
                 </div>
             </form>
         </div>
@@ -87,6 +92,6 @@
         <span onclick="changeColor('#ffb347')" class="color" style="--clr:#ffb347;"></span>
     </div>
 
-    <script src="../js/script.js"></script>
+    <script src="{{ asset('js/script.js') }}"></script>
 </body>
 </html>
